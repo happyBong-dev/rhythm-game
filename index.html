@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>건반과 원반</title>
-<meta name="claude:search" content="건반과 원반은 떨어지는 노트에 맞춰 일곱 건반과 턴테이블을 연주하는 브라우저 리듬게임이다. 자작곡 세 곡을 세 난이도로 고르고, 4키 또는 7키와 원반으로 플레이하며 판정, 콤보, 게이지, 등급을 겨룬다. 토마토색 무대에 헤드폰을 쓴 고양이 DJ가 나온다. 비트매니아, DJ 게임, 건반형 음악 게임, rhythm game, BMS style.">
+<meta name="claude:search" content="건반과 원반은 떨어지는 노트에 맞춰 일곱 건반과 턴테이블을 연주하는 브라우저 리듬게임이다. 네 곡을 세 난이도로 고르고, 4키 또는 7키와 원반으로 플레이하며 판정, 콤보, 게이지, 등급을 겨룬다. 토마토색 무대에 헤드폰을 쓴 고양이 DJ가 나온다. 비트매니아, DJ 게임, 건반형 음악 게임, rhythm game, BMS style.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -154,7 +154,15 @@ const SONGS=[
   a:['0.1.2.0.1.2.0.1.'],a2:['0.12.0.12.012.1.'],pad:['x...............'],x:['................','........x...x...'],
   l:['7.7..7.9.7.6.4..','7.7..7.b.9.7.6.4','9.9..9.7.5..7.9.','8.8..a.8.6..8.6.'],
   l2:['b...9...7...9.b.','e...b...9...7...','c...9...7.9.c...','d.c.a.8.6.8.a.d.']},
- sec:[[4,'pad h'],[4,'k h s a x'],[8,'k h s b l x'],[8,'k h2 s b c l2 a'],[4,'pad a2'],[4,'k h s b a2 x'],[8,'k h s b l c x'],[12,'k h2 s b c l2 a2'],[2,'k h s b']]}];
+ sec:[[4,'pad h'],[4,'k h s a x'],[8,'k h s b l x'],[8,'k h2 s b c l2 a'],[4,'pad a2'],[4,'k h s b a2 x'],[8,'k h s b l c x'],[12,'k h2 s b c l2 a2'],[2,'k h s b']]},
+/* mp3 곡: beat = [16분음표 번호, 초] 꺾은선, d = 16분음표마다 대역별 소리 세기(저음→고음, 0~9), shift = 마디 첫 박 맞춤, first = 소리가 시작되는 초 */
+{id:'faster',title:'더 빠르게 더 강하게',sub:'AI 제작곡',c:'#f98462',bpm:125,file:'songs/faster-stronger.mp3',first:0.8824,shift:8,
+ beat:[[0,0.087],[48,5.8455],[50,6.0934],[130,15.6909],[132,16.0079],[268,32.3236],[270,32.4896],[539,64.7663],[805,96.6849],[1078,129.4463],[1339,160.7676],[1417,170.1301]],
+ d:['00000009759999374714449511111101300101112010842342052132311023113094907081707004714390975241549255837093836082527310753093072424962313203325416051849063405780426345309390206123704693957231262221546297823694313347607433218143416551929111822251386699528242235156359225623244952312359334306033563243977954421036352494241164364421789924500351120233433133303542201052323342919171215131153274307233615090417115402280923274515251144227942191816150529273505343314590656042512390739193512551309223843224455126216360429533412150219025232131334112919113529345612541239116503170303261833093454122919752422124413143236034691243233653128731310012220111026400102222816305527531224342214385224197932570829075929270745092145197269451930781624165801140439007418743706202323082407041542293522722200335214176459331019052214850747134581133335280633094206357709533244194613280718341947263249079935074237348059037462455755322112231148032851293425492357046034681213954237342322058832142214544795017209390937639906433324371532252442240553343622239065240603180215290821653428293329362539258311693056162614052916230664414229066615242338020908222236220613486125424511954915153575281323213906424212045311292905451743061258115901790416050426072508254624192935362212170323221924121454132922155923225745421363422422043335612536561215145919033834336903552769315952097307515583393110153322214639521713122113522535343102211200491609321010000000000000000',
+  '00000007749997739401331131121101211711019020071361222221512136331091906151825212821293915330914262618081503570534121711193192771611112201222205281309132312090429092918070219221611231603022933260517942313283212433835372129131613140305382611141229249609094968384096571912041511430639410334341314321993724232212221392331173122424809912922254113121947133823262124533942302635383264542374422454362916246324136913063747565716376513343925329549124326394414254935592369149532131522424296352416453659266364297362362783751526154416322521441528422222262423251923132913763475391638194993182339332544931467329524161336327410251223122424321121112222212225020211444497362521997927139289170292990520951203217295181505241212216327240721241127072924479516239344173719123636190616285657861222141521163234231502262329231453381402330916242833781413091213331646460214452924065415251942220347229509080327593385072781823822530279132312124422262941282402341201591102679315361427251952372126346569275025332833533918423942336347235284292729260843313346126547185439263412391703054445662649340537088522350922430438442759262219254934444533653326534944541743271543468249688426476063663264232516143245352753430329634325254313282343356419593939696346832937042063532542953207324554746379052961192832221435523256427802734706222854352418483923375635151516277999659510191208319296291240122201001654411212280441732614320221112324334314633101100000000000000',
+  '00000005903998909112211051220001411610129340091130011040712241442014112072115221804160609121326040506040915050417000700071080930910101101233203050609601905190409168904090445010706080209040904060809100714051216200311331604020406070109251504140409034602090905084044002211542414042137251418050513035903561762020531994869180515130549233932321327217916221715080447162423223225131126052165322004120902290315012324051317100825091707040992150855130500165009034611090736271202250209053215371337241800360995018059190791243904360508351507132242020407585209070915090607866524440805024741670437170962480124043303191216060303060203010803011000011001010041012005090155211710371309042643291428380907392503202425190909392915027115031532250114060901141102312522171233431824270317156313180222060912080709313404251206030723051309120908092509110701050216010531020409260817065209061601130809423909061509063094041112121401023155121113001512123903246906101408591429283002110149095611112008005027055003241311413904502402192425241354152505120534217532130502091429140401261506131911260309041614079243014302030305130803280319140609030314121906130209011202044015155905703919052031151414130928080303104417161426431628294509051495540634070303486109052613283654140502330409021513472205221732090601111034122132121928350214138423430473010903154111390902124419421910190208219065050313130312100803005202090432520504281429429031490011001210000000000000000',
+  '00000003903995303031202061311060611920109080081081012061703032421004201060203010904090609032408060915091907080308000600051070960900103101015001060307621902150406492815034214011909080509041409190909230912051318120300493605043103020343171606190707087502070332063063020210011110020262011209021613152101950239001412990603091003140549041242130013101824110901290561261603210423151111022298230121020903190306045402290715130936191324060751290438023403052205032501170219062101211429070614190408032901090986017014090330600401030219030807161242031914091609160904280704322804190402020643150506132913260415024205091516120513050107010105000000001010010020001001290294541300154209001785191346771901590507003337190829091506023005020420110203020802020209262712170412140504040204030412010111010922060807041302090204051905050609210509091906030703050106020402060303211809052519180542191908333205260409076067060120321300003015111405011703136603134409012207531605591009321399192321020003103149017004180421613924403332157407140613051423131401133213000301090218070703630429060715093509152427069129055503240205141602150307131907010232040907050416020907190514159603805804033041131212010603090628136222291308140905190617090681290517070303065405050713171228042612230719040512170502060902010900010404140050300501210129520403380894041609090516090912168405444900190207207133060201000300000902014100093711900515030208127020010014011000000000000000000',
+  '00000003913966907022301051401050410320005020091060001011303350421001200030607000703060919092609040906091908040706000611031020320406003201103002070315252865111001193928011812040709081907090309070708460541031414020233982983091121031614490307070511099503051314032044020210001200000961200219041404060109090119002312961713091303150267090142240004000709010701250463171902110207011001021366020303010511060804161306050903091815090913040613030629031104021501071509090409080205040708090205030809092715070928015101210110710303040204010607020543050509040905170908000907130405090410081409050608241907540501070609060914050404030506010103001001000300030011000001080141240200150219122904192349043923590509011802492759081207024005030320020304050801020619192909270912060504040302020202000101030312050406030306150402090904020906040209080504110504030103030907180902520739022508090393062905170101022109016015020021300403026829001202001704099303005109001409220601475407640998092111430003000428124003250411191934200220056308190221021210110101130351030302060105070405130405090309080509090204062514052904110502051106250807030709010504090709020405060908090606093301210501011050040303030401060802063304060905091516090900090715040509040107040905060812060755050106140906092206050402050703000610100903050020200403140329640607980874160009060606094404493510111902251208204211030101000300020904000300061400900904091008126700040029000000000000000000000']}];
 const DIFF=['쉬움','보통','어려움'];
 
 /* ── 편곡 → 소리 이벤트 ── */
@@ -194,6 +202,7 @@ function arrange(S){
 }
 /* ── 이벤트 → 채보: 들리는 소리 중 일부를 사람이 치는 노트로 뽑는다 ── */
 function chart(S,d,K,rnd){
+  if(S.file)return beatChart(S,d,K,rnd);
   const ev=arrange(S),by={};ev.forEach(e=>(by[e.st]??=[]).push(e));
   const last=Array(K+1).fill(-99),notes=[],bgm=[];let lane=K>>1,pitch=0,prev=-9,dir=1;
   const free=(l,s)=>s-last[l]>=2+(d==0?2:0);
@@ -228,19 +237,49 @@ function chart(S,d,K,rnd){
   }
   return{notes,bgm,ev,end:ev[ev.length-1].t+2.4};
 }
+/* mp3 곡의 채보: 두 마디마다 소리가 센 박을 난이도별 개수만큼 고른다 */
+function beatChart(S,d,K,rnd){
+  const N=S.d[0].length,D=S.d.map(r=>[...r].map(Number)),at=[],last=Array(K+1).fill(-99),notes=[];
+  for(let i=0,k=0;i<N;i++){while(S.beat[k+1]&&S.beat[k+1][0]<i)k++;const [a,s]=S.beat[k],[b,e]=S.beat[k+1];at.push(s+(e-s)*(i-a)/(b-a))}
+  const pos=i=>(i+S.shift)%16,power=i=>Math.max(D[0][i],D[2][i],D[4][i])*.7+(D[0][i]+D[1][i]+D[2][i]+D[3][i]+D[4][i])*.12;
+  const W=[[1.4,.95,0],[1.35,1,.55],[1.2,1.05,.85]][d],gap=d?1:2,rate=[7,14,21][d],pickd=new Set();
+  for(let a=0;a<N;a+=32){
+    const c=[];let sum=0;for(let i=a;i<Math.min(N,a+32);i++){const p=power(i);sum+=p;if(at[i]<S.first)continue;const q=pos(i)%4,v=p*W[q==0?0:q==2?1:2];if(v>3)c.push([v,i])}
+    let left=Math.round(rate*Math.min(1.15,.55+sum/32/9));
+    for(const [,i] of c.sort((x,y)=>y[0]-x[0])){if(!left)break;let ok=true;for(let g=1;g<gap;g++)if(pickd.has(i-g)||pickd.has(i+g))ok=false;if(ok){pickd.add(i);left--}}
+  }
+  let lane=K>>1,dir=1;
+  for(const i of [...pickd].sort((a,b)=>a-b)){
+    const p=pos(i),lo=D[0][i],mid=D[2][i],hi=D[4][i];let cnt=1;
+    if(d==1&&p%8==0&&lo+Math.max(mid,hi)>=13)cnt=2;
+    if(d==2&&p%4==0&&lo+Math.max(mid,hi)>=11)cnt=p==0&&lo+mid+hi>=20?3:2;
+    if(K==7&&p==0&&(i+S.shift)%[64,32,16][d]==0){notes.push({t:at[i],st:i,lane:7,tr:'x',inst:'scratch',m:[0],len:.3,vol:.22});last[7]=i;if(cnt>1)cnt--;else continue}
+    if(p%8==0&&rnd()<.6)dir=-dir;
+    for(let c=0;c<cnt;c++){
+      lane+=c?(lane<K/2?1:-1)*Math.ceil(K/3):dir*(mid>6?2:1);
+      if(lane<0){lane=-lane;dir=1}if(lane>=K){lane=2*K-2-lane;dir=-1}
+      lane=Math.max(0,Math.min(K-1,lane));
+      let l=-1;for(let k=0;k<K&&l<0;k++)for(const q of[lane+k*dir,lane-k*dir])if(q>=0&&q<K&&i-last[q]>=(d?2:4)){l=q;break}
+      if(l<0)break;last[l]=i;if(!c)lane=l;
+      const low=lo>=mid&&lo>=hi;notes.push({t:at[i],st:i,lane:l,tr:'s',inst:low?'clap':'hat',m:[0],len:low?.25:.16,vol:c?.06:.15});
+    }
+  }
+  return{notes,bgm:[],bars:at.filter((_,i)=>pos(i)==0),ev:notes.slice(),end:Math.max(notes[notes.length-1].t+2.5,at[N-1]+.5)};
+}
 const seeded=n=>()=>((n=Math.imul(n^n>>>15,n|1)+0x6D2B79F5|0)>>>0)/4294967296;
 const cache={};
 function info(i,d,K){const k=i+'-'+d+'-'+K;if(!cache[k]){const c=chart(SONGS[i],d,K,seeded(77));
   cache[k]={n:c.notes.length,lv:Math.max(1,Math.min(12,Math.round(c.notes.length/c.end*1.25)))}}return cache[k]}
 
 /* ── 소리 합성 ── */
-let ctx,master,echo,duck;const bufs={};
+let ctx,master,echo,duck,music,muffle;const tracks={};const bufs={};
 function audio(){
   if(ctx)return;
   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
   master=ctx.createGain();const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-12;cmp.ratio.value=5;cmp.attack.value=.004;cmp.release.value=.12;
   master.connect(cmp).connect(ctx.destination);
   duck=ctx.createGain();duck.connect(master);
+  muffle=ctx.createBiquadFilter();muffle.type='lowpass';muffle.frequency.value=2e4;music=ctx.createGain();music.gain.value=.75;muffle.connect(music).connect(master);
   echo=ctx.createDelay(1);const fb=ctx.createGain(),wet=ctx.createGain();fb.gain.value=.32;wet.gain.value=.24;echo.connect(fb).connect(echo);echo.connect(wet).connect(master);
   setVol();
 }
@@ -270,6 +309,16 @@ function sound(e){
   const tail=Math.min(N,R*.02|0);for(let i=0;i<N;i++)o[i]=o[i]/pk*(i>N-tail?(N-i)/tail:1);
   return bufs[key]=b;
 }
+async function track(S){ // mp3를 받아 푼다. 브라우저마다 앞쪽 공백이 달라 첫 소리 위치로 맞춘다
+  if(tracks[S.id])return tracks[S.id];
+  const r=await fetch(S.file);if(!r.ok)throw Error(r.status);
+  const buf=await ctx.decodeAudioData(await r.arrayBuffer()),a=buf.getChannelData(0),b=buf.getChannelData(buf.numberOfChannels-1);let i=0;
+  while(i<a.length&&Math.abs(a[i]+b[i])<.04)i++;
+  const gap=i/buf.sampleRate-S.first;return tracks[S.id]={buf,gap:Math.abs(gap)<.15?gap:0};
+}
+function dull(on){if(!G.S.file)return;const t=ctx.currentTime,f=muffle.frequency,g=music.gain;f.cancelScheduledValues(t);g.cancelScheduledValues(t);
+  if(on){f.setTargetAtTime(700,t,.015);g.setTargetAtTime(.5,t,.015)}
+  f.setTargetAtTime(2e4,on?t+.35:t,.03);g.setTargetAtTime(.75,on?t+.35:t,.03)}
 function fire(e,when=0){
   const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=sound(e);g.gain.value=e.vol;
   s.connect(g);g.connect('pcb'.includes(e.tr)?duck:master);if('la'.includes(e.tr))g.connect(echo);
@@ -313,7 +362,7 @@ function clock(){ // 오디오 시계는 계단식으로 움직이므로 perform
 }
 const songT=()=>G.paused?G.held:clock()-G.at-G.lat;
 async function start(){
-  audio();const S=SONGS[set.song],K=set.K;
+  audio();ctx.resume();const S=SONGS[set.song],K=set.K;
   if(G)killAll();
   const c=chart(S,set.diff,K,seeded(77));
   if(set.as&&K==7){c.bgm=c.bgm.concat(c.notes.filter(n=>n.lane==7)).sort((a,b)=>a.t-b.t);c.notes=c.notes.filter(n=>n.lane!=7)}
@@ -321,11 +370,15 @@ async function start(){
   c.notes.forEach(n=>{if(n.lane<K)n.lane=map[n.lane]});
   const L=K==7?8:4,g=G={S,K,L,diff:set.diff,auto:set.auto,...c,lanes:Array.from({length:L},()=>[]),ptr:Array(L).fill(0),bi:0,ki:0,live:new Set(),cnt:[0,0,0,0,0],combo:0,max:0,ex:0,gauge:22,dev:[],down:Array(L).fill(false),beam:Array(L).fill(-9),hit:Array(L).fill(null),j:null,paused:true,held:-2.4,lat:0,spin:0};
   g.kicks=c.ev.filter(e=>e.tr=='k').map(e=>e.t);c.notes.forEach(n=>g.lanes[n.lane].push(n));
-  show('play');$('pause').hidden=true;document.activeElement?.blur();fit();g.msg='소리 준비 중';draw();
+  show('play');$('pause').hidden=true;document.activeElement?.blur();fit();g.msg=S.file&&!tracks[S.id]?'곡 내려받는 중':'소리 준비 중';draw();
   await new Promise(r=>setTimeout(r,30));
-  c.ev.forEach(sound);echo.delayTime.value=45/S.bpm;duck.gain.cancelScheduledValues(0);duck.gain.value=1;
+  c.ev.forEach(sound);let tk;
+  if(S.file)try{tk=await track(S)}catch{if(G===g){leave();$('keyhint').textContent=location.protocol=='file:'?'이 곡은 파일을 직접 열면 재생되지 않습니다. 인터넷 주소로 열어 주세요.':'곡을 내려받지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}return}
+  if(G!==g)return;echo.delayTime.value=45/S.bpm;duck.gain.cancelScheduledValues(0);duck.gain.value=1;
   await ctx.resume();if(G!==g)return;
   est=-1e9;g.msg='';g.at=ctx.currentTime+2.4;g.paused=false;
+  if(tk){const s=ctx.createBufferSource();s.buffer=tk.buf;s.connect(muffle);s.start(g.at+Math.max(0,-tk.gap),Math.max(0,tk.gap));g.live.add(s);dull(false)}
+  if(document.hidden)pause();
 }
 function pump(){ // 배경 소리를 0.15초 앞서 예약
   if(!G||G.paused)return;const t=ctx.currentTime-G.at+.15;
@@ -335,8 +388,8 @@ function pump(){ // 배경 소리를 0.15초 앞서 예약
 setInterval(pump,25);
 function judge(n,j,d,t){
   n.done=1;G.cnt[j]++;G.ex+=[2,1,0,0,0][j];G.j={j,d,t};
-  const u=240/G.notes.length;G.gauge=Math.max(2,Math.min(100,G.gauge+[u,u,u/2,-2,-4][j]));
-  if(j<3){G.combo++;G.max=Math.max(G.max,G.combo);G.hit[n.lane]={t,j}}else G.combo=0;
+  const u=240/G.notes.length;G.gauge=Math.max(2,Math.min(100,G.gauge+[u,u,u/2,-Math.min(2,u*4),-Math.min(4,u*8)][j])); // 노트가 많은 곡은 하나당 감점도 작게
+  if(j<3){G.combo++;G.max=Math.max(G.max,G.combo);G.hit[n.lane]={t,j};dull(false)}else{G.combo=0;dull(true)}
   if(j<4)G.dev.push(d*1000);
 }
 function press(l,stamp){
@@ -372,7 +425,7 @@ function draw(){
     const b=G.down[l]?1:Math.max(0,1-(t-G.beam[l])/.15);if(b>0&&b<=1){x.globalAlpha=b*.32;x.fillStyle=laneC(l);x.fillRect(X,top+(jy-top)*.35,w,(jy-top)*.65);x.globalAlpha=1}
     x.fillStyle='#4a3831';x.fillRect(X,top,1,jy-top)}
   x.save();x.beginPath();x.rect(0,top,W,jy-top+8);x.clip();
-  const bl=240/G.S.bpm;x.fillStyle='#6d5148';for(let b=Math.max(0,Math.ceil(t/bl));b*bl<t+vis;b++)x.fillRect(0,jy-(b*bl-t)*v,W,1.5);
+  const bl=240/G.S.bpm;x.fillStyle='#6d5148';if(G.bars){for(const b of G.bars)if(b>t&&b<t+vis)x.fillRect(0,jy-(b-t)*v,W,1.5)}else for(let b=Math.max(0,Math.ceil(t/bl));b*bl<t+vis;b++)x.fillRect(0,jy-(b*bl-t)*v,W,1.5);
   x.fillStyle='#e8402a';x.fillRect(0,jy-4,W,8);
   for(let l=0;l<G.L;l++){const [X,w]=g[l],a=G.lanes[l];for(let i=G.ptr[l];i<a.length;i++){const n=a[i];if(n.t>t+vis)break;if(n.done)continue;
     const y=jy-(n.t-t)*v;x.fillStyle=laneC(l);x.fillRect(X+3,y-7,w-5,14);x.fillStyle='#00000038';x.fillRect(X+3,y+3,w-5,4)}}
@@ -446,7 +499,7 @@ addEventListener('keydown',e=>{
     if(e.code=='ArrowUp'||e.code=='ArrowDown'){e.preventDefault();set.hs=Math.max(1,Math.min(8,set.hs+(e.code=='ArrowUp'?.25:-.25)));save();return}
     const l=binds().indexOf(e.code);if(l>=0){e.preventDefault();if(!e.repeat)press(l,e.timeStamp)}return}
   if(!$('select').hidden&&!/INPUT|SELECT|SUMMARY/.test(e.target.tagName)){
-    const D={ArrowUp:['song',-1,3],ArrowDown:['song',1,3],ArrowLeft:['diff',-1,3],ArrowRight:['diff',1,3]}[e.code];
+    const D={ArrowUp:['song',-1,SONGS.length],ArrowDown:['song',1,SONGS.length],ArrowLeft:['diff',-1,3],ArrowRight:['diff',1,3]}[e.code];
     if(D){e.preventDefault();set[D[0]]=(set[D[0]]+D[1]+D[2])%D[2];save();menu();$(D[0]=='song'?'songs':'diffs').querySelector('[aria-checked=true]').focus()}
     else if(e.code=='Enter'&&(e.target==document.body||e.target.getAttribute('role')=='radio')){e.preventDefault();start()}}
 });
